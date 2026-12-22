@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <link rel="manifest" href="./manifest.webmanifest">
+    <meta name="theme-color" content="#202042" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffcb5c' d='M16 0L20 12 32 16 20 20 16 32 12 20 0 16 12 12Z'/%3E%3C/svg%3E"
+    />
+    <title>Между нами — целая планета</title>
+    <script type="module" crossorigin src="./assets/game-DA8KJt48.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/index-CI9jsi_H.js">
+    <link rel="stylesheet" crossorigin href="./assets/game-CVUu6x73.css">
+  </head>
+  <body data-screen="menu">
+    <canvas aria-label="Домашняя планета"></canvas>
+    <main id="start">
+      <div class="crest"></div>
+      <h1>Между нами<br /><em>целая планета</em></h1>
+      <button id="play" class="primary">Войти в мир <span>→</span></button>
+      <p>Личная вселенная для двоих</p>
+    </main>
+    <nav>
+      <button data-do="menu" title="Главное меню"></button
+      ><button data-do="map" title="Карта планет"></button
+      ><button data-do="dress" title="Облик странников"></button
+      ><button data-do="settings" title="Настройки"></button>
+    </nav>
+    <section id="hud">
+      <div id="compass" class="orbit-compass"></div><small id="fps" class="orbit-badge"></small>
+      <div id="zone"></div>
+      <button data-do="chat" title="Личный чат"></button>
+      <div id="pad"><i></i></div>
+      <div id="actions">
+        <button id="social" title="Вместе"></button
+        ><button id="jump" title="Прыжок и парение"></button>
+      </div>
+      <div id="tips">
+        WASD · идти &nbsp; Shift · шаг &nbsp; Пробел · прыжок и парение &nbsp; E · осмотреть · G · вместе · M · атлас
+      </div>
+    </section>
+    <aside aria-label="Меню" hidden></aside>
+    <button id="gate" class="orbit-network-open">Личная комната</button>
+    <div id="notice" role="status"></div>
+    <div id="loading">Зажигаем звёзды…</div>
+  </body>
+</html>
