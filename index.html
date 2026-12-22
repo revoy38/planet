@@ -6,16 +6,16 @@
       name="viewport"
       content="width=device-width,initial-scale=1,viewport-fit=cover"
     />
-    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="manifest" href="./manifest.webmanifest" />
     <meta name="theme-color" content="#202042" />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffcb5c' d='M16 0L20 12 32 16 20 20 16 32 12 20 0 16 12 12Z'/%3E%3C/svg%3E"
     />
     <title>Между нами — целая планета</title>
-    <script type="module" crossorigin src="./assets/game-DA8KJt48.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/index-CI9jsi_H.js">
-    <link rel="stylesheet" crossorigin href="./assets/game-CVUu6x73.css">
+    <script type="module" crossorigin src="./assets/index-BMTuEbTr.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/peer-5uPpjFIO.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-Bls2l4sk.css">
   </head>
   <body data-screen="menu">
     <canvas aria-label="Домашняя планета"></canvas>
@@ -23,8 +23,21 @@
       <div class="crest"></div>
       <h1>Между нами<br /><em>целая планета</em></h1>
       <button id="play" class="primary">Войти в мир <span>→</span></button>
-      <p>Личная вселенная для двоих</p>
+      <button id="pair">Играть вдвоём</button><p aria-live="polite"></p>
     </main>
+    <dialog id="room" aria-labelledby="room-title">
+      <h2 id="room-title">Игра вдвоём</h2>
+      <button id="back" aria-label="Свернуть">×</button>
+      <p role="status" id="connection"></p>
+      <div id="invitation" hidden>
+        <input id="address" readonly aria-label="Ссылка для второго игрока" />
+        <button id="copy">Скопировать приглашение</button>
+        <p id="copy-note" role="status">Приглашайте только того, кому доверяете. По ссылке доступен второй персонаж и его прогресс.</p>
+      </div>
+      <button id="enter" hidden>Войти в мир</button>
+      <p id="advice">Держите вкладку ведущего открытой. Игра сохраняет прогресс в его браузере. Переписка доступна только во время сеанса.</p>
+      <button id="leave">Выйти из комнаты</button>
+    </dialog>
     <nav>
       <button data-do="menu" title="Главное меню"></button
       ><button data-do="map" title="Карта планет"></button
@@ -45,8 +58,9 @@
       </div>
     </section>
     <aside aria-label="Меню" hidden></aside>
-    <button id="gate" class="orbit-network-open">Личная комната</button>
+    <button id="gate" hidden class="orbit-network-open">Личная комната</button>
     <div id="notice" role="status"></div>
     <div id="loading">Зажигаем звёзды…</div>
   </body>
 </html>
+
