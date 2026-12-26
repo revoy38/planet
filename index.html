@@ -12,33 +12,100 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffcb5c' d='M16 0L20 12 32 16 20 20 16 32 12 20 0 16 12 12Z'/%3E%3C/svg%3E"
     />
+    <meta name="description" content="Приключение для двоих. Поймайте письмо, спасите летучий дом и вместе доберитесь до гавани. Играйте с телефона и компьютера прямо в браузере." />
+    <meta name="referrer" content="no-referrer" />
     <title>Между нами — целая планета</title>
-    <script type="module" crossorigin src="./assets/game-BrihXRWU.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/ui-yYjQKMdD.js">
-    <link rel="stylesheet" crossorigin href="./assets/game-P-yGshUh.css">
+    <script type="module" crossorigin src="./assets/game-CSp1WkSg.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/game-B1aZG6dM.css">
   </head>
   <body data-screen="menu">
     <canvas aria-label="Домашняя планета"></canvas>
     <main id="start">
       <div class="crest"></div>
       <h1>Между нами<br /><em>целая планета</em></h1>
-      <div class="hook">Дом снялся с якоря. Искра принесла письмо с борта. Зажгите фонарь и помогите дому найти берег.</div>
-      <button id="play" class="primary" disabled aria-busy="true">Готовим мир…</button>
-      <button id="pair">Играть вдвоём</button><p aria-live="polite"></p>
+      <div class="hook">Ветер уносит дом. Девочка у окна бросает вам письмо. Поймайте его и верните дом в гавань.</div>
+      <div id="launch">
+        <button id="pair" class="sun" disabled>Создать комнату</button>
+        <button id="connect" disabled>Войти по коду</button>
+        <button id="play" disabled aria-busy="true">Готовим мир…</button>
+        <p aria-live="polite"></p>
+      </div>
     </main>
     <dialog id="room" aria-labelledby="room-title">
-      <h2 id="room-title">Игра вдвоём</h2>
-      <button id="back" aria-label="Свернуть">×</button>
-      <p role="status" id="connection"></p>
-      <div id="invitation" hidden>
-        <input id="address" readonly aria-label="Ссылка для второго игрока" />
-        <button id="copy">Скопировать приглашение</button>
-        <p id="copy-note" role="status">Приглашайте только того, кому доверяете. По ссылке доступен второй персонаж и его прогресс.</p>
+      <button id="back" class="dismiss" aria-label="Свернуть комнату">×</button>
+      <div class="room-top">
+        <h2 id="room-title">Игра вдвоём</h2>
+        <div class="crew">
+          <div id="seat-a">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="32" cy="32" r="31" fill="#204372"/>
+              <path d="M9 53q23-34 46 0Q33 74 9 53" fill="#1461a0"/>
+              <path d="M14 37Q8 23 22 17L31 8Q55 13 51 35L45 42 17 42Z" fill="#b9bfd7"/>
+              <path d="M16 28Q7 21 9 10L22 21M48 28Q57 21 55 10L42 21" fill="#f3c567"/>
+              <rect x="17" y="23" width="30" height="21" rx="10" fill="#30243c"/>
+              <path d="M26 30v5m12-5v5" stroke="#ffe0a2" stroke-width="3" stroke-linecap="round"/>
+              <path d="M32 44l4 6-4 6-4-6Z" fill="#ffdd8d"/>
+            </svg>
+            <span>Лён<small></small></span>
+          </div>
+          <div id="seat-b">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="32" cy="32" r="31" fill="#714061"/>
+              <path d="M9 53q23-34 46 0Q33 74 9 53" fill="#bc426a"/>
+              <g fill="#361d3b"><circle cx="17" cy="17" r="10"/><circle cx="47" cy="17" r="10"/>
+                <path d="M10 55Q7 8 32 12Q58 8 54 55L45 47 43 33H21L19 47Z"/>
+              </g>
+              <rect x="17" y="23" width="30" height="21" rx="10" fill="#50304c"/>
+              <path d="M26 30v5m12-5v5" stroke="#ffe0a2" stroke-width="3" stroke-linecap="round"/>
+              <path d="M32 44l4 6-4 6-4-6Z" fill="#ffdd8d"/>
+            </svg>
+            <span>Ива<small></small></span>
+          </div>
+        </div>
+        <p role="status" id="connection"></p>
+        <p id="advice"></p>
       </div>
-      <button id="enter" hidden>Войти в мир</button>
-      <p id="advice">Держите вкладку ведущего открытой. Игра сохраняет прогресс в его браузере. Переписка доступна только во время сеанса.</p>
-      <button id="retry" hidden>Повторить</button>
-      <button id="leave">Выйти из комнаты</button>
+      <div class="room-controls">
+        <div id="invitation" hidden>
+          <div class="room-actions">
+            <button id="share" class="sun" hidden>Поделиться</button>
+            <button id="copy" class="sun">Скопировать ссылку</button>
+          </div>
+          <input id="address" readonly hidden aria-label="Ссылка для второго игрока" />
+          <p id="copy-note" role="status">Отправьте ссылку лично. По ней можно занять второе место.</p>
+          <div class="room-actions">
+            <button id="showQR" aria-haspopup="dialog">QR-код</button>
+            <button id="showCode" aria-pressed="false">Код комнаты</button>
+          </div>
+          <div id="door" hidden>
+            <output id="room-code"></output>
+            <p id="door-note" role="status"></p>
+            <div class="room-actions" id="approval" hidden>
+              <button id="allow" class="sun">Впустить</button>
+              <button id="deny">Отклонить</button>
+            </div>
+          </div>
+        </div>
+        <button id="enter" class="sun" hidden>Войти в мир</button>
+        <button id="retry" class="sun" hidden>Повторить</button>
+        <button id="leave">Выйти из комнаты</button>
+      </div>
+    </dialog>
+    <dialog id="scanner" aria-labelledby="qr-title">
+      <button id="qr-back" class="dismiss" aria-label="Закрыть QR-код">×</button>
+      <h2 id="qr-title">Вход с телефона</h2>
+      <img id="qr" alt="QR-код приглашения в комнату" />
+      <p>Наведите камеру второго устройства на код и откройте ссылку.</p>
+    </dialog>
+    <dialog id="join-room" aria-labelledby="join-title">
+      <button id="cancel-join" class="dismiss" aria-label="Отменить вход">×</button>
+      <h2 id="join-title">Войти по коду</h2>
+      <form id="knock">
+        <label for="digits">Попросите ведущего нажать «Код комнаты» и назвать восемь цифр.</label>
+        <input id="digits" enterkeyhint="go" autocomplete="off" inputmode="numeric" placeholder="0000 0000" maxlength="12" autofocus />
+        <p id="join-note" role="status"></p>
+        <button id="submit-code" class="sun">Подключиться</button>
+      </form>
     </dialog>
     <nav>
       <button data-do="menu" title="Главное меню"></button
@@ -60,7 +127,7 @@
       </div>
     </section>
     <aside aria-label="Меню" hidden></aside>
-    <button id="gate" class="orbit-network-open">Личная комната</button>
+    <button hidden id="gate" class="orbit-network-open">Личная комната</button>
     <div id="notice" role="status"></div>
     <div id="loading">Зажигаем звёзды…</div>
   </body>
