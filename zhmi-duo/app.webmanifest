@@ -1,0 +1,12 @@
+{
+  "name": "ЖМИ! Игры на двоих",
+  "short_name": "ЖМИ!",
+  "lang": "ru",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#261654",
+  "theme_color": "#261654",
+  "scope": "./",
+  "start_url": "./?v=wide12",
+  "icons": [{"src":"./mark.svg","sizes":"any","type":"image/svg+xml"}]
+}
