@@ -1,2 +1,4 @@
-// Адрес вашего ретранслятора, например "wss://duo-button-relay.you.workers.dev".
-window.ARCADE_RELAY = ''
+// При локальном запуске npm start использует собственный сервер WebSocket.
+window.ARCADE_SERVER = location.hostname === 'revoy38.github.io'
+  ? 'https://zhmi-match-revoy38.scenteddew16.chatgpt.site'
+  : ''
