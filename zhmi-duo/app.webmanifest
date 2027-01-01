@@ -7,6 +7,6 @@
   "background_color": "#261654",
   "theme_color": "#261654",
   "scope": "./",
-  "start_url": "./?v=server13",
+  "start_url": "./?v=fast14",
   "icons": [{"src":"./mark.svg","sizes":"any","type":"image/svg+xml"}]
 }
